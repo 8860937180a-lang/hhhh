@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>玄螭 · 干员档案 | 罗德岛</title>
+    <!-- 引入 Google Fonts 提升字体质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #d9e6db 0%, #c0d4ca 100%);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1e2a2b;
+            padding: 2rem 1.5rem;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* 中国风底纹 / 水纹背景 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(66, 153, 125, 0.08) 2%, transparent 2.5%),
+                              repeating-linear-gradient(45deg, rgba(40, 110, 90, 0.02) 0px, rgba(40, 110, 90, 0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 主容器，模拟档案夹质感 */
+        .archive-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 卷轴/宣纸质感头部 */
+        .header-section {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid #2f6b5c;
+            padding-bottom: 1rem;
+        }
+
+        .rhodes-logo {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            background: #2f6b5c20;
+            backdrop-filter: blur(2px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            color: #1f5447;
+            border: 1px solid #5c9e8b;
+            font-family: 'Inter', monospace;
+        }
+
+        .rhodes-logo i {
+            margin-right: 6px;
+            color: #2f6b5c;
+        }
+
+        .title-chinese {
+            font-family: 'Source Serif 4', 'Times New Roman', serif;
+            font-size: 2.8rem;
+            font-weight: 500;
+            color: #1d463e;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .title-chinese small {
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: 1px;
+            background: #eef5f1;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-left: 1rem;
+            color: #2a6a5a;
+        }
+
+        /* 两栏核心布局 */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 左侧卡片：基础档案 + 体检测试 (合并为优雅面板) */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* 通用卡片风格 */
+        .card {
+            background: rgba(250, 252, 248, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            border: 1px solid rgba(78, 148, 118, 0.35);
+            box-shadow: 0 12px 28px -12px rgba(0, 32, 24, 0.2);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 32px -14px rgba(29, 70, 58, 0.25);
+        }
+
+        .card-header {
+            background: linear-gradient(105deg, #2b6b5b10 0%, #1b534610 100%);
+            padding: 1rem 1.6rem;
+            border-bottom: 1px solid #cfe3db;
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            color: #1d594a;
+            font-family: 'Source Serif 4', serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-header i {
+            font-size: 1.3rem;
+            color: #3d8c76;
+        }
+
+        .card-content {
+            padding: 1.4rem 1.8rem;
+        }
+
+        /* 基础档案表 */
+        .info-table {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .info-row {
+            display: flex;
+            border-bottom: 1px dashed #cbdcd2;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+        }
+
+        .info-label {
+            width: 110px;
+            font-weight: 600;
+            color: #2c6b5a;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #1e3530;
+            font-weight: 500;
+        }
+
+        .infection-badge {
+            background: #d9eee5;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1b6b56;
+            display: inline-block;
+        }
+
+        /* 综合体检表格 网格 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem 1.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid #dfece4;
+            padding: 0.5rem 0;
+        }
+
+        .stat-name {
+            font-weight: 600;
+            color: #2b6a58;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #174d40;
+            background: #e1f0ea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* 右侧主内容区域 (客观履历 + 临床诊断) 以及档案资料 */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* 文本样式增强设计感 */
+        .quote-text {
+            font-style: normal;
+            line-height: 1.5;
+            color: #1e3b34;
+            font-size: 0.95rem;
+        }
+
+        .doctor-note {
+            background: #eef3ef;
+            padding: 0.8rem 1.2rem;
+            border-left: 4px solid #3f9b82;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: #1e4e42;
+        }
+
+        .file-section {
+            margin-top: 0.6rem;
+        }
+
+        .file-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            color: #215f50;
+            border-left: 3px solid #479a82;
+            padding-left: 12px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .file-content {
+            margin-bottom: 1.4rem;
+            line-height: 1.55;
+            font-size: 0.92rem;
+            color: #2a3f3a;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            color: #588d7a;
+            border-top: 1px dashed #c0ddd0;
+            padding-top: 0.8rem;
+            font-style: italic;
+        }
+
+        /* 档案资料三和四特殊样式 */
+        .ink-quote {
+            background: #f9fbf7;
+            border-radius: 28px;
+            padding: 1rem 1.8rem;
+            margin: 1rem 0;
+            border: 1px solid #cfe2d8;
+            box-shadow: inset 0 0 0 1px rgba(255,255,240,0.6);
+        }
+
+        .dialogue {
+            font-family: 'Source Serif 4', serif;
+            color: #165244;
+            font-weight: 500;
+        }
+
+        /* 底部权限记录 */
+        .authority-note {
+            background: #e5f0ebc9;
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1rem;
+            border: 1px solid #9bc2b2;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, #98bcae, transparent);
+            margin: 0.8rem 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 850px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            body {
+                padding: 1.2rem;
+            }
+            .title-chinese {
+                font-size: 2rem;
+            }
+        }
+
+        /* 装饰卷草纹 */
+        .decor-line {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 12"><path fill="none" stroke="%233f8b74" stroke-width="1.2" d="M0,6 Q15,2 30,6 T60,6 T90,6 T120,6" stroke-dasharray="2 3"/></svg>') repeat-x;
+            height: 12px;
+            opacity: 0.4;
+            margin: 10px 0;
+        }
+
+        /* 标签特效 */
+        .tag {
+            background: #cde7df;
+            border-radius: 24px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1a6a55;
+            display: inline-block;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            color: #528d7a;
+            opacity: 0.7;
+        }
+        i.fa, i.far, i.fas {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="archive-container">
+    
+    <!-- 头部：明日方舟风格档案标题 -->
+    <div class="header-section">
+        <div class="rhodes-logo">
+            <i class="fas fa-file-contract"></i> 罗德岛 · 人事档案
+        </div>
+        <div class="title-chinese">
+            玄 螭
+            <small>XUAN CHI</small>
+        </div>
+    </div>
+
+    <!-- 主要档案区：左侧基础/体检，右侧履历+诊断 -->
+    <div class="profile-grid">
+        <!-- 左侧面板 -->
+        <div class="left-panel">
+            <!-- 基础档案卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-id-card"></i> 基础档案
+                </div>
+                <div class="card-content">
+                    <div class="info-table">
+                        <div class="info-row"><span class="info-label">【代號】</span><span class="info-value">玄螭</span></div>
+                        <div class="info-row"><span class="info-label">【性別】</span><span class="info-value">女</span></div>
+                        <div class="info-row"><span class="info-label">【戰鬥經驗】</span><span class="info-value">六年</span></div>
+                        <div class="info-row"><span class="info-label">【出身地】</span><span class="info-value">炎國</span></div>
+                        <div class="info-row"><span class="info-label">【生日】</span><span class="info-value">7月19日</span></div>
+                        <div class="info-row"><span class="info-label">【種族】</span><span class="info-value">斐迪亚</span></div>
+                        <div class="info-row"><span class="info-label">【身高】</span><span class="info-value">167cm</span></div>
+                        <div class="info-row"><span class="info-label">【礦石病感染情況】</span><span class="info-value"><span class="infection-badge"><i class="fas fa-shield-alt"></i> 確認非感染者</span></span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 綜合體檢測試卡片 蓝绿色系 设计感-->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i> 綜合體檢測試
+                </div>
+                <div class="card-content">
+                    <div class="stats-grid">
+                        <div class="stat-item"><span class="stat-name">【物理強度】</span><span class="stat-value">標準</span></div>
+                        <div class="stat-item"><span class="stat-name">【戰場機動】</span><span class="stat-value">優良</span></div>
+                        <div class="stat-item"><span class="stat-name">【生理耐受】</span><span class="stat-value">標準</span></div>
+                        <div class="stat-item"><span class="stat-name">【戰術規劃】</span><span class="stat-value">優良</span></div>
+                        <div class="stat-item"><span class="stat-name">【戰鬥技巧】</span><span class="stat-value">標準</span></div>
+                        <div class="stat-item"><span class="stat-name">【源石技藝適應性】</span><span class="stat-value">卓越</span></div>
+                    </div>
+                    <div class="decor-line"></div>
+                    <div class="doctor-note">
+                        <i class="fas fa-flask"></i> 综合评估：优秀的控场及环境适应能力，源石技艺极具潜力。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧主内容 -->
+        <div class="right-panel">
+            <!-- 客觀履歷卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-scroll"></i> 客觀履歷
+                </div>
+                <div class="card-content">
+                    <p class="quote-text">玄螭，前炎國某水系治理機構的特派巡水吏，擅長大規模環境濕度調節、水源淨化與水利設施維護。在多項任務中展現出優異的局勢控制與後勤保障能力。現於羅德島任工程部水源管理顧問，並為特殊環境作戰提供戰術支援。</p>
+                </div>
+            </div>
+
+            <!-- 臨床診斷分析 -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-stethoscope"></i> 臨床診斷分析
+                </div>
+                <div class="card-content">
+                    <p>造影檢測結果顯示，該幹員體內臟器輪廓清晰，未見異常陰影，循環系統內源石顆粒檢測未見異常，無礦石病感染跡象。</p>
+                    <div class="stats-grid" style="margin-top: 0.8rem; grid-template-columns: 1fr 1fr;">
+                        <div class="stat-item"><span class="stat-name">【體細胞與源石融合率】</span><span class="stat-value">0%</span></div>
+                        <div class="stat-item"><span class="stat-name">【血液源石結晶密度】</span><span class="stat-value">0.12u/L</span></div>
+                    </div>
+                    <div class="doctor-note">
+                        <i class="fas fa-comment-dots"></i> <strong>診斷醫師評語</strong><br>
+                        「她總是能讓診療室的空氣保持一種令人舒適的濕潤度。從健康角度而言，這再好不過了。」 ——醫療部某醫師
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 档案资料一 二 (双列卡片风格 但自适应可单列) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-folder-open"></i> 檔案資料一</div>
+            <div class="card-content">
+                <p>玄螭幹員性情溫和沉靜，語調平緩，舉止間帶有一種獨特的、屬於水流的韻律感。她迅速適應了羅德島的工作，尤其在維護和優化艦內複雜的水循環與空調系統方面貢獻突出。工程部的幹員們發現，經她調試過的區域，設備故障率會顯著下降。</p>
+                <p style="margin-top: 0.8rem;">她似乎很享受這類「默默流淌」的後勤工作。在非值班時間，常有人看見她在公共休息室的窗邊安靜閱讀，手邊放著一杯清水。她與後勤幹員黍關係密切，二人常在食堂或甲板交談，內容多涉及作物培育與水土保養。</p>
+                <div class="tag" style="margin-top: 12px;"><i class="fas fa-water"></i> 水韵 · 后勤专家</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-atom"></i> 檔案資料二</div>
+            <div class="card-content">
+                <p>玄螭的源石技藝展現出對「水」及其相關形態的精密控制。她並非單純地生成或操縱巨量水流，而是能大範圍地影響環境中的水汽分佈、濕度和溫度，形成霧靄、調節雨露，甚至能在特定區域內創造極度乾燥或濕潤的氣候微環境。</p>
+                <p style="margin-top: 0.8rem;">在實戰中，這項能力被轉化為強大的控場與輔助手段：她能凝聚水汽減緩敵人的行動，製造視覺遮蔽，亦能為幹員提供濕潤的環境以緩解乾渴與灼熱。工程部正在評估將該技藝用於特定生態艙室維護及極端環境作戰的可行性。</p>
+                <div class="doctor-note" style="margin-top: 0.8rem;"><i class="fas fa-chart-simple"></i> 測試表明，她的技藝效果與她的情緒和專注力有直接關聯。心緒平和時，控制最為穩定精準。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 档案资料三 + 四 融合大卡片风格 -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-header"><i class="fas fa-history"></i> 檔案資料三 · 過往雲煙</div>
+        <div class="card-content">
+            <p>玄螭很少談論她在炎國的過去。檔案記錄顯示，她曾隸屬於一個直接對炎國朝廷負責的水利機構，職責是巡視各州水系，評估水利工程，並在發生水患或乾旱時提供技術支援與應急方案。這是一份需要深厚學識、實地經驗以及相當政治敏感度的工作。</p>
+            <p style="margin-top: 0.8rem;">然而，大約三年前，她因「未能有效預防一次重大水利糾紛導致的衝突」而被機構記錄在案，隨後便離開了崗位，行蹤成謎。羅德島是通過幹員黍的引薦與她接觸的。當被問及離職原因時，玄螭只是平靜地回答：「我未能讓水流抵達它應去滋養的土地。這是我的失職。」</p>
+            <div class="ink-quote">
+                <i class="fas fa-feather-alt"></i> 未經證實的消息稱，那場「糾紛」涉及地方貴族對水源的壟斷與截留，最終導致了平民聚居區的旱情。玄螭的處置方案未被上級採納。
+            </div>
+        </div>
+    </div>
+
+    <!-- 档案资料四 核心对话 水之道 -->
+    <div class="card">
+        <div class="card-header"><i class="fas fa-comment"></i> 檔案資料四 · 心流對談</div>
+        <div class="card-content">
+            <div class="dialogue" style="background: #f3f9f5; padding: 1.2rem; border-radius: 28px; margin-bottom: 0.5rem;">
+                <p><i class="fas fa-quote-left" style="color:#2f7f68;"></i> 【以下記錄來自一次非正式交談，經本人同意後歸檔】</p>
+                <p style="margin-top: 10px;">「黍和我，我們理解世界的方式很像，但又完全不同。」</p>
+                <p>「她看到一片土地，會思考它能孕育什麼生命。而我看到一片土地，會先思考它需要多少水分，這些水從哪裡來，又該如何留住。」</p>
+                <p>「她是『給予生長的人』，而我……我曾認為自己是『分配源泉的人』。分配，就意味著判斷、權衡，甚至抉擇。哪片田更值得灌溉？哪個村落的需求更迫切？在資源有限時，這從來不是單純的技術問題。」</p>
+                <p>「我離開，不是因為害怕抉擇。而是因為我發現，當水源被權勢鑄成高牆後的私池時，我所有的知識與技藝，都無法化為滋潤牆外枯苗的雨露。我成了維持那道『牆』存在的一部分。」</p>
+                <p>「在羅德島，博士，還有黍，讓我覺得，我或許可以試著不再僅僅是『分配』，而是去『滋養』。滋養那些真正需要，且值得被滋養的生命與理想。」</p>
+                <p style="font-weight: 500;">「水之道，貴在流通與潤澤。若停滯或獨佔，便是死水了。我想讓水，重新開始流動。」</p>
+                <i class="fas fa-quote-right" style="color:#2f7f68; display: block; text-align: right;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 权限记录 凯尔希批注 -->
+    <div class="authority-note">
+        <i class="fas fa-lock" style="margin-right: 8px;"></i> <strong>【權限記錄 · 凯尔希医生批註】</strong>
+        <p style="margin-top: 8px;">「一位清醒的理想主義者。她的能力與心性，對於羅德島而言是珍貴的財富。保持關注，但無需過度探詢其過往。水流自會找到新的河道。」</p>
+        <div class="signature" style="border: none; margin-top: 6px;">—— 凯尔希医生 · 执行档案最终复核</div>
+    </div>
+
+    <!-- 额外细节 明日方舟风格脚注 -->
+    <footer>
+        <i class="fas fa-dragon"></i> 罗德岛制式档案 · 玄螭 · 权限等级：公开 · 数据基于工程部与医疗部联合评估
+    </footer>
+</div>
+</body>
+</html>3
